@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>FormNotPDF</title>
+<meta name="description" content="We turn government PDF forms into accessible web pages people can fill in on any device. Flat price per form.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14213d;--canary:#ffd43b;--pink:#ffc9d6;--blue:#1d4ed8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:1.0625rem/1.55 "Libre Franklin",system-ui,sans-serif}
+.band{padding:clamp(2rem,5vw,4.5rem) max(5vw,1rem)}.in{max-width:72rem;margin:auto}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.6rem;z-index:2}
+header{background:var(--canary);padding:1rem max(5vw,1rem)}
+header .in{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;align-items:center}
+header b{font-size:1.25rem;font-weight:800;margin-right:auto}
+a{color:inherit;text-underline-offset:.2em}header a,footer a{display:inline-flex;align-items:center;min-height:2.75rem}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{background:var(--canary);padding-top:clamp(1rem,3vw,2.5rem)}
+.hero .in,.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+h1{font-size:clamp(2.3rem,5vw,3.5rem);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.1;font-weight:800;letter-spacing:-.01em;margin:0 0 1rem;text-wrap:balance}
+h3{margin:0;font-size:1.15rem}p{max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:3rem;padding:.6rem 1.4rem;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;border-radius:3px;margin:.6rem 1.2rem .4rem 0}
+.stack{position:relative;margin:0 1.6rem 1.6rem 0}
+.stack::before,.stack::after{content:"";position:absolute;inset:0;border:1px solid var(--ink)}
+.stack::before{background:var(--pink);transform:translate(1.6rem,1.6rem)}.stack::after{background:#fff3b8;transform:translate(.8rem,.8rem)}
+.sheet{position:relative;z-index:1;background:#fff;border:1px solid var(--ink);padding:clamp(1.1rem,2.5vw,1.8rem)}
+.sheet h2{font-size:1.5rem;margin:0}.sheet small{font-size:.9rem}
+.sheet label,.sheet legend{font-weight:600;display:block;margin-top:.9rem;padding:0}
+.sheet input[type=text],.sheet input[type=date]{width:100%;min-height:2.75rem;font:inherit;color:inherit;border:1px solid #5a6785;border-radius:3px;padding:.5rem .6rem;margin-top:.2rem;background:#fff}
+.sheet fieldset{border:0;margin:.9rem 0 0;padding:0}.sheet .r{display:flex;gap:.6rem;align-items:center;min-height:2.75rem;font-weight:400;margin:0}
+.r input{width:1.4rem;height:1.4rem;margin:0}
+.rows{margin:0;border-top:2px solid var(--ink)}.rows div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.2rem 2rem;padding:1.1rem 0;border-bottom:1px solid #9aa4ba}
+.rows dt{font-weight:800;font-size:1.15rem}.rows dd{margin:0;max-width:62ch}
+.price{background:var(--pink)}.big{font-size:clamp(3.4rem,8vw,5.5rem);font-weight:800;line-height:1;letter-spacing:-.03em;margin:0}
+ul{padding-left:1.2rem}li{margin:.4rem 0}
+.start{background:var(--ink);color:#fff}.start .btn{background:var(--canary);color:var(--ink)}.start :focus-visible{outline-color:var(--canary)}
+footer{padding:1.5rem max(5vw,1rem)}
+@media(max-width:50rem){.hero .in,.two,.rows div{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="in"><b>FormNotPDF</b><a href="demo.html">Try a form</a><a href="#price">Price</a><a href="#start">Get one free</a></div></header>
+<main id="main">
+<section class="hero band"><div class="in"><div>
+<h1>Your PDF forms, rebuilt as web pages everyone can fill in</h1>
+<p>For cities, counties, schools and special districts. Send us a PDF form. We send back one web page that works with a keyboard, a screen reader or a phone, and still prints for your files.</p>
+<a class="btn" href="#start">Get your first form free</a><a href="demo.html" style="display:inline-block">Try a finished form</a>
+</div>
+<div class="stack"><form class="sheet" id="mini"><h2>Yard sale permit</h2><small>A made-up form. Go ahead, fill it in.</small>
+<label for="n">Full name</label><input id="n" type="text" autocomplete="name">
+<label for="d">Day of your sale</label><input id="d" type="date">
+<fieldset><legend>Where will you sell?</legend><label class="r"><input type="radio" name="w" id="w1">Driveway or yard</label><label class="r"><input type="radio" name="w" id="w2">Garage</label></fieldset>
+</form></div></div></section>
+
+<section class="band"><div class="in"><h2>Forms are the PDFs you most likely cannot skip</h2>
+<div class="two" style="align-items:start"><div><p>The federal rule for state and local government websites excuses many older documents. It does not excuse a document people still use to apply for, get or take part in a service. That describes most forms.</p>
+<p><a href="https://www.ada.gov/resources/2024-03-08-web-rule/">Read the rule on ADA.gov</a></p></div>
+<dl class="rows"><div><dt>April 26, 2027</dt><dd>Governments serving 50,000 people or more</dd></div><div><dt>April 26, 2028</dt><dd>Governments serving fewer than 50,000 people, and all special districts</dd></div></dl></div></div></section>
+
+<section class="band" style="background:#fff3b8"><div class="in"><h2>What you get for each form</h2>
+<dl class="rows"><div><dt>One web page</dt><dd>A single HTML file. Your web team uploads it or pastes it into your website. There is no account and no subscription.</dd></div>
+<div><dt>The same questions</dt><dd>Your wording stays. If something on the form is unclear, we ask you before changing it.</dd></div>
+<div><dt>Nothing collected</dt><dd>The page does not send or store answers. People fill it in, print it or save it as a PDF, and return it the way they do today.</dd></div>
+<div><dt>A test record</dt><dd>The results of an automated accessibility check and a keyboard check, with the date and anything still open.</dd></div></dl></div></section>
+
+<section class="band price" id="price"><div class="in two"><div><p class="big">$60</p><p>per form, up to 3 pages. Each extra page is $15.</p></div>
+<div><h2>One price, no quote needed</h2><ul><li>Your first form is free, so you can judge the work.</li><li>One round of changes is included.</li><li>You approve each form before you pay for it.</li></ul>
+<p>We do not certify that a website is compliant, and this is not legal advice. Your agency makes the final check before a form goes live.</p></div></div></section>
+
+<section class="band start" id="start"><div class="in"><h2>Send one form. Pay nothing.</h2>
+<p>Email the PDF, or a link to it, and we will send back the finished web page.</p>
+<a class="btn" href="mailto:hello@formnotpdf.com?subject=Our%20first%20form">Email hello@formnotpdf.com</a></div></section>
+</main><footer><div class="in">FormNotPDF rebuilds forms with AI help, and a person checks each one before it is sent.</div></footer>
+</body></html>

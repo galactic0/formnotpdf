@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Yard sale permit - Sample Town Clerk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#14213d;font:1.0625rem/1.5 "Libre Franklin",system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.5rem 1rem 4rem}
+h1{font-size:1.9rem;line-height:1.15;margin:.2rem 0 .6rem}
+.agency{font-weight:600;margin:0}
+fieldset{border:0;border-top:3px solid #14213d;margin:2.2rem 0 0;padding:.4rem 0 0}
+legend{font-size:1.3rem;font-weight:700;padding:.5rem .6rem 0 0}
+fieldset fieldset{border-top:0;margin:1.1rem 0 0;padding:0}
+fieldset fieldset legend{font-size:1.0625rem;font-weight:600;padding:0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 1rem}
+.f{grid-column:span 6;margin-top:1rem}.half{grid-column:span 3}.third{grid-column:span 2}
+label{display:block;font-weight:600}
+.hint{display:block;font-weight:400;color:#44506b;font-size:.95rem}
+input:not([type=radio],[type=checkbox]),textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #5a6785;border-radius:3px;padding:.55rem .6rem;min-height:2.75rem;margin-top:.25rem}
+textarea{min-height:6rem;resize:vertical}
+.choice{display:flex;gap:.6rem;align-items:center;min-height:2.75rem;font-weight:400}
+.choice input{width:1.4rem;height:1.4rem;margin:0;flex:none}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.err{color:#a4161a;font-weight:600;display:block}
+[aria-invalid=true]{border:2px solid #a4161a!important}
+#errors{border:3px solid #a4161a;padding:.8rem 1rem;margin-top:1.5rem}
+#errors h2{margin:0;font-size:1.2rem}#errors a{color:#a4161a}
+.pen{border-bottom:1px solid #14213d;height:3.2rem}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+button{font:inherit;font-weight:600;min-height:2.75rem;padding:.5rem 1.2rem;border-radius:3px;border:2px solid #14213d;background:#14213d;color:#fff;cursor:pointer}
+button.alt{background:#fff;color:#14213d}
+@media(max-width:34rem){.half,.third{grid-column:span 6}}
+@media print{.noprint,#errors,.err{display:none!important}body{font-size:10.5pt}main{max-width:none;padding:0}
+fieldset{margin-top:.8rem}.f{margin-top:.4rem;break-inside:avoid}.half{grid-column:span 3}.third{grid-column:span 2}
+input:not([type=radio],[type=checkbox]),textarea{min-height:0;padding:.15rem .3rem}.choice{min-height:0}}
+</style></head>
+<body><main>
+<p class="agency">Sample Town Clerk</p>
+<h1>Yard sale permit</h1>
+<p>This is a made-up form that shows how our work looks and behaves. Sample Town is not a real place.</p>
+<p class="noprint">What you type stays on this device. Nothing is sent until you print the form and return it.</p>
+<div id="errors" tabindex="-1" role="alert" hidden><h2>Fix these before printing</h2><ul></ul></div>
+<form novalidate autocomplete="on">
+<fieldset><legend>Your details</legend><div class="grid"><div class="f"><label for="s0f0">Full name <span class="hint" style="display:inline">(required)</span></label><input type="text" id="s0f0" name="s0f0" data-label="Full name" required autocomplete="name"></div><div class="f"><label for="s0f1">Street address <span class="hint" style="display:inline">(required)</span></label><input type="text" id="s0f1" name="s0f1" data-label="Street address" required autocomplete="street-address"></div><div class="f half"><label for="s0f2">Phone number <span class="hint" style="display:inline">(required)</span></label><input type="tel" id="s0f2" name="s0f2" data-label="Phone number" required autocomplete="tel"></div><div class="f half"><label for="s0f3">Email</label><input type="email" id="s0f3" name="s0f3" data-label="Email" autocomplete="email"></div></div></fieldset><fieldset><legend>Your sale</legend><div class="grid"><div class="f half"><label for="s1f0">First day <span class="hint" style="display:inline">(required)</span></label><input type="date" id="s1f0" name="s1f0" data-label="First day" required></div><div class="f half"><label for="s1f1">Last day <span class="hint" style="display:inline">(required)</span></label><input type="date" id="s1f1" name="s1f1" data-label="Last day" required></div><div class="f"><fieldset><legend>Where will you sell? <span class="hint" style="display:inline">(required)</span></legend><label class="choice"><input type="radio" id="s1f2-0" value="Driveway or yard" name="s1f2" data-label="Where will you sell?" required> Driveway or yard</label><label class="choice"><input type="radio" id="s1f2-1" value="Garage" name="s1f2" data-label="Where will you sell?" required> Garage</label><label class="choice"><input type="radio" id="s1f2-2" value="Shared lot" name="s1f2" data-label="Where will you sell?" required> Shared lot</label></fieldset></div><div class="f"><label for="s1f3">Anything we should know</label><textarea id="s1f3" name="s1f3" data-label="Anything we should know"></textarea></div></div></fieldset><fieldset><legend>Signature</legend><div class="grid"><div class="f"><p style="margin:0;font-weight:600">Signature</p><p class="hint" style="margin:0">Sign here with a pen after printing.</p><div class="pen"></div></div></div></fieldset>
+<div class="acts noprint"><button type="submit">Check and print</button><button type="button" class="alt" id="blank">Print without checking</button></div>
+</form>
+</main><script>{
+const form=document.querySelector('form'),box=document.getElementById('errors');
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
+form.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')grow(e.target)});
+function check(){
+  box.hidden=true;box.querySelector('ul').replaceChildren();
+  form.querySelectorAll('.err').forEach(e=>e.remove());
+  form.querySelectorAll('[aria-invalid]').forEach(e=>{e.removeAttribute('aria-invalid');
+    const d=(e.getAttribute('aria-describedby')||'').split(' ').filter(x=>x&&!x.endsWith('-err')).join(' ');
+    d?e.setAttribute('aria-describedby',d):e.removeAttribute('aria-describedby')});
+  const seen=new Set();
+  for(const el of form.elements){
+    if(!el.willValidate||el.validity.valid||seen.has(el.name))continue;
+    seen.add(el.name);
+    const what=el.dataset.label,msg=el.validity.valueMissing?(el.type==='radio'?'Choose an answer: ':el.type==='checkbox'?'Check the box: ':'Enter: ')+what:'Check the format: '+what;
+    const m=document.createElement('span');m.className='err';m.id=el.id+'-err';m.textContent=msg;
+    const at=el.closest('.f');(at.querySelector('legend')||at.querySelector('label')).after(m);
+    el.setAttribute('aria-invalid','true');
+    el.setAttribute('aria-describedby',((el.getAttribute('aria-describedby')||'')+' '+m.id).trim());
+    const li=document.createElement('li'),a=document.createElement('a');a.href='#'+el.id;a.textContent=msg;
+    a.onclick=e=>{e.preventDefault();el.focus()};li.append(a);box.querySelector('ul').append(li);
+  }
+  if(seen.size){box.hidden=false;box.focus()}
+  return !seen.size;
+}
+form.addEventListener('submit',e=>{e.preventDefault();if(check())window.print()});
+document.getElementById('blank').onclick=()=>window.print();
+}</script></body></html>
